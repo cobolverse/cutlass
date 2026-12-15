@@ -33,6 +33,12 @@ jobs:
           python3 cutlass.py examples/payroll.cut -c gnucobol,cobol2rust,ferrobol
           --cobol2rust ../cobol2rust/cobol2rust.py --ferrobol ../ferrobol/target/release/ferrobol
           --junit build/junit.xml
+      - name: Site builds (the Pages workflow deploys it from main)
+        env:
+          CUTLASS_COMPILERS: gnucobol,cobol2rust,ferrobol
+          COBOL2RUST: ../cobol2rust/cobol2rust.py
+          FERROBOL: ../ferrobol/target/release/ferrobol
+        run: python3 site/build.py --out build/site
       - uses: actions/upload-artifact@v4
         if: always()
         with:

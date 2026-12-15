@@ -1,0 +1,58 @@
+name: Pages
+
+# Builds the site from a real run (site/build.py runs cutlass on the examples with
+# every compiler) and deploys it. Settings > Pages > Source must be "GitHub Actions".
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      # This repository is SHA-256; clone with plain git rather than actions/checkout.
+      - name: Check out
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}"
+          git fetch --depth 1 origin "${GITHUB_SHA}"
+          git checkout --detach FETCH_HEAD
+      - name: Install GnuCOBOL
+        run: sudo apt-get update && sudo apt-get install -y gnucobol3
+      - name: Fetch cobol2rust and ferrobol
+        run: |
+          git clone --depth 1 https://github.com/iladin/cobol2rust ../cobol2rust
+          git clone --depth 1 https://github.com/iladin/ferrobol ../ferrobol
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build ferrobol
+        # ferrobol's rust-toolchain.toml pins a Windows toolchain; build with stable here
+        run: cd ../ferrobol && RUSTUP_TOOLCHAIN=stable cargo build --release
+      - name: Build the site
+        env:
+          CUTLASS_COMPILERS: gnucobol,cobol2rust,ferrobol
+          COBOL2RUST: ../cobol2rust/cobol2rust.py
+          FERROBOL: ../ferrobol/target/release/ferrobol
+        run: python3 site/build.py --out build/site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

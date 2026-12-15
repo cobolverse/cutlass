@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- a cutlass: curved blade, guard, grip -->
+  <path d="M8 24 C 14 17, 21 10, 29 3 C 27 10, 21 18, 11 26 Z" fill="#a8322a"/>
+  <path d="M5.5 21.5 L 12.5 28.5" stroke="#1b2230" stroke-width="3" stroke-linecap="round"/>
+  <path d="M9 25 L 4 30" stroke="#1b2230" stroke-width="3.2" stroke-linecap="round"/>
+</svg>
