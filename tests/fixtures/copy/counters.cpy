@@ -1,0 +1,2 @@
+       01 CT-TOTAL  PIC 9(5) VALUE 0.
+       01 CT-CALLS  PIC 9(3) VALUE 0.

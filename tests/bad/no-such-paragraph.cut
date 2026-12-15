@@ -1,0 +1,7 @@
+       TESTSUITE "broken"
+       PROGRAM "../fixtures/failing.cbl"
+       MOCK PARAGRAPH NOT-THERE
+           CONTINUE
+       END-MOCK
+       TESTCASE "x"
+           EXPECT WS-A TO BE 0

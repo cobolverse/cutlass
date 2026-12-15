@@ -1,0 +1,33 @@
+      *> Each test name starts with the outcome the self-test expects.
+       TESTSUITE "Failures, crashes and recovery"
+       TESTCASE "pass: a passing test"
+           MOVE 21 TO WS-A
+           PERFORM DOUBLE-IT
+           EXPECT WS-B TO BE 42
+       TESTCASE "fail: a wrong value shows actual"
+           MOVE 21 TO WS-A
+           PERFORM BUGGY-DOUBLE
+           EXPECT WS-B TO BE 42
+           EXPECT WS-B = 43
+       TESTCASE "fail: one failing EXPECT among passing ones"
+           MOVE "HELLO" TO WS-S
+           EXPECT WS-S TO BE "HELLO"
+           EXPECT WS-S NOT TO BE "WORLD"
+           EXPECT WS-S TO BE "WORLD"
+           EXPECT WS-S TO BE ALPHABETIC
+       TESTCASE "error: STOP RUN inside a test"
+           PERFORM QUIT-EARLY
+           EXPECT WS-A TO BE 999
+       TESTCASE "pass: tests after a STOP RUN still run"
+           MOVE 1 TO WS-A
+           PERFORM DOUBLE-IT
+           EXPECT WS-B TO BE 2
+       TESTCASE "fail: an identifier on the right is shown too"
+           MOVE 5 TO WS-A
+           MOVE 6 TO WS-B
+           EXPECT WS-A TO BE WS-B
+           EXPECT WS-A >= WS-B
+       TESTCASE "pass: a long EXPECT is wrapped to fit column 72"
+           MOVE 7 TO WS-A
+           MOVE 8 TO WS-B
+           EXPECT (WS-A = 7 AND WS-B = 8) OR (WS-A = 8 AND WS-B = 7) OR (WS-A = 0 AND WS-B = 0)

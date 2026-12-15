@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  selftest:
+    name: self-test (GnuCOBOL, cobol2rust, ferrobol)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install GnuCOBOL
+        run: sudo apt-get update && sudo apt-get install -y gnucobol3
+      - name: Fetch cobol2rust and ferrobol
+        run: |
+          git clone --depth 1 https://github.com/iladin/cobol2rust ../cobol2rust
+          git clone --depth 1 https://github.com/iladin/ferrobol ../ferrobol
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build ferrobol
+        # ferrobol's rust-toolchain.toml pins a Windows toolchain; build with stable here
+        run: cd ../ferrobol && RUSTUP_TOOLCHAIN=stable cargo build --release
+      - name: Self-test
+        env:
+          CUTLASS_COMPILERS: gnucobol,cobol2rust,ferrobol
+          COBOL2RUST: ../cobol2rust/cobol2rust.py
+          FERROBOL: ../ferrobol/target/release/ferrobol
+        run: python3 tests/selftest.py
+      - name: Example suites, JUnit XML for every compiler
+        if: always()
+        run: >
+          python3 cutlass.py examples/payroll.cut -c gnucobol,cobol2rust,ferrobol
+          --cobol2rust ../cobol2rust/cobol2rust.py --ferrobol ../ferrobol/target/release/ferrobol
+          --junit build/junit.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: junit
+          path: build/junit.xml

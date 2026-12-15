@@ -1,0 +1,11 @@
+TESTSUITE "Free format subprogram"
+PROGRAM "freeform.cob"
+TESTCASE "pass: LINKAGE items become WORKING-STORAGE"
+    move 12 to lk-in
+    perform negate-it
+    expect lk-out to be -12
+    expect lk-out < 0
+TESTCASE "pass: lower case works"
+    move -3 to lk-in
+    perform negate-it
+    expect lk-out to be 3

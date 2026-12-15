@@ -1,0 +1,31 @@
+       TESTSUITE "Sections, COPY and mocks"
+       PROGRAM "sections.cbl"
+
+      *> A mock outside a TESTCASE applies to every test case.
+       MOCK SECTION AUDIT-SECTION
+           ADD 1 TO CT-TOTAL
+       END-MOCK
+
+       BEFORE-EACH
+           PERFORM INIT-SECTION
+       AFTER-EACH
+           DISPLAY "after each: " CT-TOTAL
+
+       TESTCASE "pass: a whole section runs every paragraph"
+           PERFORM WORK-SECTION
+           EXPECT CT-TOTAL TO BE 16
+           EXPECT CT-CALLS TO BE 1
+
+       TESTCASE "pass: a per-test mock beats the suite-wide one"
+           MOCK SECTION AUDIT-SECTION
+               ADD 100 TO CT-TOTAL
+           END-MOCK
+           PERFORM WORK-SECTION
+           EXPECT CT-TOTAL TO BE 115
+
+       TESTCASE "pass: a mocked paragraph inside a section"
+           MOCK PARAGRAPH WORK-2
+               CONTINUE
+           END-MOCK
+           PERFORM WORK-SECTION
+           EXPECT CT-TOTAL TO BE 11

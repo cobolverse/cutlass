@@ -1,0 +1,44 @@
+      *> payroll.cut -- unit tests for payroll.cbl, written in COBOL.
+       TESTSUITE "Payroll calculations"
+       PROGRAM "payroll.cbl"
+
+      *> Extra data the tests need; merged into WORKING-STORAGE.
+       WORKING-STORAGE
+       01 T-EXPECTED      PIC 9(5)V99  VALUE 1150.
+
+      *> Runs before every TESTCASE: WORKING-STORAGE persists between tests.
+       BEFORE-EACH
+           MOVE 0 TO WS-HOURS
+           MOVE 0 TO WS-RATE
+           MOVE 0 TO WS-GROSS
+           MOVE 0 TO WS-BONUS
+           MOVE SPACE TO WS-GRADE
+
+       TESTCASE "a normal week is hours times rate"
+           MOVE 40 TO WS-HOURS
+           MOVE 25 TO WS-RATE
+           PERFORM CALC-GROSS
+           EXPECT WS-GROSS TO BE 1000
+           EXPECT WS-OVERTIME TO BE ZERO
+
+       TESTCASE "overtime is paid at time and a half"
+           MOVE 44 TO WS-HOURS
+           MOVE 25 TO WS-RATE
+           PERFORM CALC-GROSS
+           EXPECT WS-OVERTIME TO BE 4
+           EXPECT WS-GROSS TO BE T-EXPECTED
+
+       TESTCASE "grade comes from gross pay (88 levels)"
+           MOVE 1000.01 TO WS-GROSS
+           PERFORM SET-GRADE
+           EXPECT GRADE-SENIOR TO BE TRUE
+           EXPECT GRADE-JUNIOR TO BE FALSE
+           EXPECT WS-GRADE TO BE "S"
+
+       TESTCASE "plain COBOL conditions work too"
+           MOVE 10 TO WS-HOURS
+           MOVE 9.99 TO WS-RATE
+           PERFORM CALC-GROSS
+           EXPECT WS-GROSS > 99 AND WS-GROSS < 100
+           EXPECT WS-GROSS <= 99.90
+           EXPECT WS-NAME TO BE SPACES

@@ -1,0 +1,8 @@
+      *> Run with a short --timeout: the self-test uses 3 seconds.
+       TESTSUITE "Timeouts"
+       PROGRAM "failing.cbl"
+       TESTCASE "error: an endless loop times out"
+           MOVE 0 TO WS-A
+           PERFORM SPIN
+       TESTCASE "pass: the next test still runs"
+           EXPECT WS-A TO BE 0

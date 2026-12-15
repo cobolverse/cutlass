@@ -1,0 +1,6 @@
+       TESTSUITE "Declaratives stay first"
+       PROGRAM "declaratives.cbl"
+       TESTCASE "pass: a failed OPEN runs the USE procedure"
+           PERFORM OPEN-INPUT
+           EXPECT WS-FS TO BE "35"
+           EXPECT WS-ERRORS TO BE 1

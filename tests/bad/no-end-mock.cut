@@ -1,0 +1,6 @@
+       TESTSUITE "broken"
+       PROGRAM "../fixtures/failing.cbl"
+       TESTCASE "x"
+           MOCK PARAGRAPH SPIN
+               CONTINUE
+       TESTCASE "y"

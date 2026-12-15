@@ -1,0 +1,12 @@
+      *> COBOL Check's spelling of the same things.
+           TestSuite "COBOL Check spelling"
+           Program "failing.cbl"
+           BEFORE EACH
+               MOVE 3 TO WS-A
+           END-BEFORE
+           AFTER EACH
+               MOVE 0 TO WS-A
+           END-AFTER
+           TestCase "pass: mixed case keywords and BEFORE EACH"
+               PERFORM DOUBLE-IT
+               Expect WS-B to equal 6

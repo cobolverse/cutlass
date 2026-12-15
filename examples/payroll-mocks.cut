@@ -1,0 +1,20 @@
+      *> Mocks replace a paragraph or SECTION for one test case (or, outside a
+      *> TESTCASE, for all of them). They need EXIT PARAGRAPH (COBOL 2002):
+      *> GnuCOBOL, gcobol and cobol2rust have it, ferrobol does not yet.
+       TESTSUITE "Payroll with mocks"
+       PROGRAM "payroll.cbl"
+
+       TESTCASE "a mocked paragraph never touches the file"
+           MOCK PARAGRAPH LOOKUP-BONUS-RATE
+               DISPLAY "mocked bonus lookup"
+           END-MOCK
+           MOVE 2000 TO WS-GROSS
+           MOVE "S" TO WS-GRADE
+           PERFORM CALC-BONUS
+           EXPECT WS-BONUS TO BE 200
+
+       TESTCASE "without a mock the real paragraph runs"
+           MOVE 2000 TO WS-GROSS
+           MOVE "J" TO WS-GRADE
+           PERFORM CALC-BONUS
+           EXPECT WS-BONUS TO BE 100
