@@ -4,6 +4,9 @@
 written in COBOL, run on whichever COBOL compiler you have, reported as JUnit
 XML for CI.
 
+**Site: [iladin.github.io/cutlass](https://iladin.github.io/cutlass/)**, with real run output, the merged
+program cutlass compiles, and a pass/fail matrix across compilers, all regenerated on every push.
+
 ```cobol
        TESTSUITE "Payroll calculations"
        PROGRAM "payroll.cbl"
@@ -173,6 +176,10 @@ CUTLASS_COMPILERS=gnucobol,cobol2rust,ferrobol COBOL2RUST=... FERROBOL=... pytho
 Fixture test names start with the outcome they must have (`pass:`, `fail:`,
 `error:`); the self-test checks each against the JUnit XML. Suites in
 `tests/bad/` must be rejected.
+
+The site is `site/`: `python3 site/build.py` runs cutlass on the examples and writes
+`build/site` (set `CUTLASS_COMPILERS`, `COBOL2RUST` and `FERROBOL` for the full
+compiler matrix). `.github/workflows/pages.yml` deploys it from `main`.
 
 ## License
 
