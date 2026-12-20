@@ -277,7 +277,7 @@ def main() -> int:
         versions.append(rustc)
 
     sha = os.environ.get("GITHUB_SHA") or git_short(str(ROOT))
-    repo = os.environ.get("GITHUB_REPOSITORY", "iladin/cutlass")
+    repo = os.environ.get("GITHUB_REPOSITORY", "cobolverse/cutlass")
     version = re.search(r'__version__ = "([^"]+)"', CUTLASS.read_text()).group(1)
     built = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
