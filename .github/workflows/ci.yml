@@ -7,7 +7,7 @@ on:
 
 jobs:
   selftest:
-    uses: cobolverse/.github/.github/workflows/cobol-ci.yml@shared-ci
+    uses: cobolverse/.github/.github/workflows/cobol-ci.yml@main
     with:
       name: self-test (GnuCOBOL, cobol2rust, ferrobol)
       runs-on: ubuntu-24.04
