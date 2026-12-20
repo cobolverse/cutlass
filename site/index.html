@@ -125,10 +125,10 @@
       <code>--cobc-flags</code>. <code>apt install gnucobol3</code>. Tested with 3.1.2.</p></div>
     <div class="card"><h3>gcobol</h3><code>-c gcobol</code><p>GCC 15+'s COBOL front end; <code>$GCOBOL</code>,
       <code>--gcobol-flags</code>. Not yet in CI (no Ubuntu 24.04 package).</p></div>
-    <div class="card"><h3><a href="https://github.com/iladin/cobol2rust">cobol2rust</a></h3><code>-c cobol2rust</code>
+    <div class="card"><h3><a href="https://github.com/cobolverse/cobol2rust">cobol2rust</a></h3><code>-c cobol2rust</code>
       <p>COBOL to Rust, then <code>rustc -O</code>. Fixed format. It has no CALL at all, which is exactly why
       cutlass never emits one.</p></div>
-    <div class="card"><h3><a href="https://github.com/iladin/ferrobol">ferrobol</a></h3><code>-c ferrobol</code>
+    <div class="card"><h3><a href="https://github.com/cobolverse/ferrobol">ferrobol</a></h3><code>-c ferrobol</code>
       <p>A COBOL bytecode VM in Rust. Everything but mocks: it has no <code>EXIT PARAGRAPH</code> yet.</p></div>
     <div class="card"><h3>Anything else</h3><code>-c custom</code><p><code>--compile-cmd</code> and
       <code>--run-cmd</code> templates with <code>{src}</code>, <code>{exe}</code>, <code>{includes}</code>,
@@ -217,10 +217,10 @@
   <div class="family">
     <p>Part of a small COBOL toolchain family:</p>
     <ul>
-      <li><a href="https://github.com/iladin/cobol2rust">cobol2rust</a> COBOL → Rust</li>
-      <li><a href="https://github.com/iladin/ferrobol">ferrobol</a> a COBOL compiler in Rust</li>
-      <li><a href="https://github.com/iladin/cobolc">cobolc</a> a C compiler written in COBOL</li>
-      <li><a href="https://github.com/iladin/crustsmith">crustsmith</a> random COBOL for fuzzing</li>
+      <li><a href="https://github.com/cobolverse/cobol2rust">cobol2rust</a> COBOL → Rust</li>
+      <li><a href="https://github.com/cobolverse/ferrobol">ferrobol</a> a COBOL compiler in Rust</li>
+      <li><a href="https://github.com/cobolverse/cobolc">cobolc</a> a C compiler written in COBOL</li>
+      <li><a href="https://github.com/cobolverse/crustsmith">crustsmith</a> random COBOL for fuzzing</li>
       <li><a href="https://iladin.github.io/Awesome-COBOL/">Awesome COBOL</a> the list</li>
     </ul>
   </div>
