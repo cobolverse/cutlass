@@ -403,7 +403,12 @@ def generate(suite: Suite, program: Path, fmt_choice: str = "auto", start_case: 
     out: List[str] = []
     ws = find_line(lines, fmt, r"\bWORKING-STORAGE\s+SECTION\b", 0, pd)
     ls = find_line(lines, fmt, r"\bLINKAGE\s+SECTION\b", 0, pd)
+    lo = find_line(lines, fmt, r"\bLOCAL-STORAGE\s+SECTION\b", 0, pd)
     dd = find_line(lines, fmt, r"\bDATA\s+DIVISION\b", 0, pd)
+    if lo is not None and ls is not None and lo < ls and has_using:
+        # the LINKAGE items join WORKING-STORAGE, which must precede LOCAL-STORAGE
+        lines = lines[:lo] + lines[ls:pd] + lines[lo:ls] + lines[pd:]
+        ls = lo
 
     def our_storage() -> List[str]:
         res = E("01 CUT-CASE PIC 9(4) VALUE 0.", area_a=True)
@@ -428,9 +433,10 @@ def generate(suite: Suite, program: Path, fmt_choice: str = "auto", start_case: 
     if ws is None and not (ls is not None and has_using):
         if dd is None:
             out += E("DATA DIVISION.", area_a=True)
-        # WORKING-STORAGE must precede LINKAGE SECTION
-        if ls is not None:
-            idx = len(out) - (pd - ls)
+        # WORKING-STORAGE must precede LOCAL-STORAGE and LINKAGE
+        first = min((i for i in (lo, ls) if i is not None), default=None)
+        if first is not None:
+            idx = len(out) - (pd - first)
             out[idx:idx] = E("WORKING-STORAGE SECTION.", area_a=True) + our_storage()
         else:
             out += E("WORKING-STORAGE SECTION.", area_a=True)
