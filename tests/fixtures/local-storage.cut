@@ -1,0 +1,8 @@
+       TESTSUITE "LOCAL-STORAGE before LINKAGE"
+       PROGRAM "local-storage.cbl"
+
+       TESTCASE "pass: linkage and local items are both usable"
+           MOVE 21 TO LK-NUMBER
+           PERFORM DOUBLE-IT
+           EXPECT LK-ANSWER TO BE 42
+           EXPECT LS-TWICE TO BE 42

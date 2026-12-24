@@ -1,0 +1,6 @@
+       TESTSUITE "LOCAL-STORAGE only"
+       PROGRAM "local-main.cbl"
+
+       TESTCASE "pass: a program with only LOCAL-STORAGE"
+           PERFORM COUNT-ONE
+           EXPECT LS-COUNT TO BE 8

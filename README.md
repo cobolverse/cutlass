@@ -61,7 +61,8 @@ cobol2rust, which has no CALL at all.
   the `--timeout`, that test is an error, and cutlass rebuilds the program to
   resume with the next test.
 - **Subprograms are testable.** If the PROCEDURE DIVISION has `USING`, the
-  LINKAGE SECTION items are moved into WORKING-STORAGE so tests can set them.
+  LINKAGE SECTION items are moved into WORKING-STORAGE so tests can set them;
+  LOCAL-STORAGE stays, after it.
 - **Layout is kept.** Fixed or free format is detected (`>>SOURCE FORMAT`, or
   where `IDENTIFICATION DIVISION` starts) and generated lines wrap to fit
   column 72. DECLARATIVES stay first. `COPY` members resolve as usual: the
