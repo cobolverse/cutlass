@@ -7,40 +7,34 @@ on:
 
 jobs:
   selftest:
-    name: self-test (GnuCOBOL, cobol2rust, ferrobol)
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v6
-      - name: Install GnuCOBOL
-        run: sudo apt-get update && sudo apt-get install -y gnucobol3
-      - name: Fetch cobol2rust and ferrobol
-        run: |
-          git clone --depth 1 https://github.com/cobolverse/cobol2rust ../cobol2rust
-          git clone --depth 1 https://github.com/cobolverse/ferrobol ../ferrobol
-      - uses: dtolnay/rust-toolchain@stable
-      - name: Build ferrobol
-        # ferrobol's rust-toolchain.toml pins a Windows toolchain; build with stable here
-        run: cd ../ferrobol && RUSTUP_TOOLCHAIN=stable cargo build --release
-      - name: Self-test
-        env:
-          CUTLASS_COMPILERS: gnucobol,cobol2rust,ferrobol
-          COBOL2RUST: ../cobol2rust/cobol2rust.py
-          FERROBOL: ../ferrobol/target/release/ferrobol
-        run: python3 tests/selftest.py
-      - name: Example suites, JUnit XML for every compiler
-        if: always()
-        run: >
-          python3 cutlass.py examples/payroll.cut -c gnucobol,cobol2rust,ferrobol
-          --cobol2rust ../cobol2rust/cobol2rust.py --ferrobol ../ferrobol/target/release/ferrobol
-          --junit build/junit.xml
-      - name: Site builds (the Pages workflow deploys it from main)
-        env:
-          CUTLASS_COMPILERS: gnucobol,cobol2rust,ferrobol
-          COBOL2RUST: ../cobol2rust/cobol2rust.py
-          FERROBOL: ../ferrobol/target/release/ferrobol
-        run: python3 site/build.py --out build/site
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: junit
-          path: build/junit.xml
+    uses: cobolverse/.github/.github/workflows/cobol-ci.yml@main
+    with:
+      name: self-test (GnuCOBOL, cobol2rust, ferrobol)
+      runs-on: ubuntu-latest
+      gnucobol: true
+      rust: stable
+      tools: cobol2rust ferrobol
+      tools-build: ferrobol
+      env: |
+        CUTLASS_COMPILERS=gnucobol,cobol2rust,ferrobol
+        COBOL2RUST=../cobol2rust/cobol2rust.py
+        FERROBOL=../ferrobol/target/release/ferrobol
+      run: |
+        rc=0
+        echo "::group::Self-test"
+        python3 tests/selftest.py || rc=1
+        echo "::endgroup::"
+        # the example suites and the site run even if the self-test failed, as before
+        echo "::group::Example suites, JUnit XML for every compiler"
+        python3 cutlass.py examples/payroll.cut -c gnucobol,cobol2rust,ferrobol \
+          --cobol2rust ../cobol2rust/cobol2rust.py --ferrobol ../ferrobol/target/release/ferrobol \
+          --junit build/junit.xml || rc=1
+        echo "::endgroup::"
+        if [ "$rc" = 0 ]; then
+          echo "::group::Site builds (the Pages workflow deploys it from main)"
+          python3 site/build.py --out build/site
+          echo "::endgroup::"
+        fi
+        exit "$rc"
+      artifact-name: junit
+      artifact-path: build/junit.xml

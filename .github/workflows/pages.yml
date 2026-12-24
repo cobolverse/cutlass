@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
       # This repository is SHA-256; clone with plain git rather than actions/checkout.
       - name: Check out
